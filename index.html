@@ -1491,7 +1491,7 @@ mm.add({ok:'(prefers-reduced-motion: no-preference)',desk:'(min-width: 900px)',p
       if(rq>0){real.classList.remove('soft');real.style.clipPath=`circle(${(rq*g.cw*1.2).toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`;}
       else{real.classList.add('soft');real.style.clipPath='none';real.style.setProperty('--cx',cx.toFixed(1)+'px');real.style.setProperty('--cy',cy.toFixed(1)+'px');
         real.style.setProperty('--rx',Math.max(.01,rx*sr).toFixed(1)+'px');real.style.setProperty('--ry',Math.max(.01,ry*sr).toFixed(1)+'px');}
-      spot.style.opacity='0';dim.style.opacity=(dm*.1).toFixed(3);
+      spot.style.opacity='0';dim.style.opacity=(dm*(.1+.22*sr)).toFixed(3);
       const px=pose.tx+cx*z,py=pose.ty+cy*z,prx=rx*z,pry=ry*z;
       lines.setAttribute('transform',`translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${prx.toFixed(1)} ${pry.toFixed(1)}) rotate(${(v*160).toFixed(2)})`);
       lines.style.opacity=(dm*.55).toFixed(3);
