@@ -103,6 +103,7 @@ img,svg,canvas{display:block}
 .rbar .sep{width:1px;height:20px;background:var(--ln)}
 .rbar .ph-btn{border:1px solid var(--ln)}
 .embed .rbar,.embed .review{display:none}
+.rbar .sep{display:none}
 @media (max-width:520px){.rbar{gap:2px;padding:3px}.rbar button{min-width:44px;padding:0 8px}.site{padding:0 12px}.site span{display:none}}
 
 /* ---------- presentation dock (scroll / play / slides) ---------- */
@@ -555,7 +556,6 @@ img[data-comic]:not([src]){visibility:hidden}
   <button type="button" data-t="dark" aria-pressed="false">Dark</button>
   <button type="button" data-t="auto" aria-pressed="true">Auto</button>
   <span class="sep" aria-hidden="true"></span>
-  <button type="button" class="ph-btn" id="phoneBtn" aria-haspopup="dialog">Phone view</button>
 </div>
 
 <main id="top">
@@ -886,26 +886,6 @@ img[data-comic]:not([src]){visibility:hidden}
 </div>
 
 <!-- ===== REVIEW (hidden in phone view) ===== -->
-<section class="review" aria-labelledby="rv-h">
-  <div>
-    <p class="kicker">Review &middot; not part of the page</p>
-    <h2 id="rv-h">Our story, version 4: cleaner cartoon, the story as beats</h2>
-    <ul>
-      <li>New in v4: a cleaner cartoon look in natural colours (flat colour, soft outlines, clear faces) for the hero and the founder spotlights; the hero frames all four heads with clear name tags; "How we came together" is six short beats arriving one at a time; the Chennai label is gone from the hero; the hero lede and the story are approved.</li>
-      <li>The real group photo (team.jpg, published next to the page) is drawn as a cartoon in the browser (natural colours, flat shading, soft outlines). "See the real photo" on the hero panel, and a short reveal at the end of the founders chapter, show the untouched photo, tightly cropped on the four. Settings at the top of the script: <code>PHOTO_URL</code>, <code>GROUP</code>, <code>REVEAL</code>, a crop per founder, and <code>FOUNDER_PHOTOS</code> (one slot per founder; empty = cut out of the group photo, a file name = that founder's own portrait, given the same cartoon treatment).</li>
-      <li>New chapters: "Built for how you work" (eleven built features as tiles, plus three marked Coming soon), "How we came together" (draft story), "The practitioner's test" (why Nisha matters: curate, test on real clients, shape the Urū range), "What we bring" (four puzzle pieces lock, each seam says how two of us fit, then the square flips into one Urū mark) and "How we got here" (eight comic panels for six to eight story beats).</li>
-      <li>Three ways to view, from the bar at the bottom: Scroll, Play (plays itself and loops, for a showroom screen; any touch, wheel or key pauses it) and Slides (Next and Previous, arrow keys, swipe, step dots). Add <code>?mode=play</code> or <code>?mode=slides</code> to the address to open straight into a mode.</li>
-      <li>Facts come only from the approved About copy, the team doc and the verified research notes (our-story-research-5dec.md): first names only, no employers, no supplier or brand names, no numbers of years, no full names. Every founder line, the "how we fit" lines, the mission line and every story beat are drafts marked [CONFIRM] until Prasanth approves; Raja's title is still proposed.</li>
-      <li>With "reduce motion" switched on in the system, the page shows everything at once, without pinning, Play or Slides.</li>
-    </ul>
-    <div class="opts">
-      <div class="opt"><h3>Build this</h3><p>Take this direction into theme_uru as the Our story page.</p><div class="pick" data-option="STORY5-GO"></div></div>
-      <div class="opt"><h3>More changes</h3><p>Say what to push further or change.</p><div class="pick" data-option="STORY5-MORE"></div></div>
-    </div>
-    <div id="overall-comment"></div>
-  </div>
-</section>
-
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Phone view, 390 by 844" hidden>
   <span class="ov-note">Phone view, 390 x 844</span>
   <button type="button" class="ov-close" id="ovClose">Close</button>
@@ -1107,7 +1087,7 @@ const ov=$('#ov'),ovFrame=$('#ovFrame'),phoneBtn=$('#phoneBtn');let lenis=null,A
 function fitPhone(){const s=Math.min(1,(innerHeight-40)/868,(innerWidth-24)/414);ovFrame.style.transform=`scale(${s})`;}
 function openPhone(){API&&API.pause();ovFrame.innerHTML='';const f=D.createElement('iframe');f.title='Our story page at phone size';f.src=location.href.split('#')[0].split('?')[0]+'?embed=1&t='+R.getAttribute('data-t')+'&mode='+R.getAttribute('data-mode');ovFrame.appendChild(f);ov.hidden=false;fitPhone();lenis&&lenis.stop();R.style.overflow='hidden';$('#ovClose').focus();}
 function closePhone(){ov.hidden=true;ovFrame.innerHTML='';if(lenis&&R.getAttribute('data-mode')==='scroll')lenis.start();R.style.overflow='';phoneBtn.focus();}
-phoneBtn.addEventListener('click',openPhone);$('#ovClose').addEventListener('click',closePhone);
+phoneBtn&&phoneBtn.addEventListener('click',openPhone);$('#ovClose').addEventListener('click',closePhone);
 ov.addEventListener('click',e=>{if(e.target===ov)closePhone();});
 addEventListener('resize',()=>{if(!ov.hidden)fitPhone();});
 
